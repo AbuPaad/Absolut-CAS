@@ -4,15 +4,12 @@
 [PRODUCT WEBSITE](https://absolutcas.com)
 # Absolut-CAS — the drop-in board
 
-KiCad project for the NumOS Casio Port. It replaces the original board inside a stock Casio
+KiCad project for Absolut-CAS. It replaces the original board inside a stock Casio
 fx-82 / fx-991 with an ESP32-S3, a colour screen interface and a oem compatible keypad matrix — reusing
 the calculator's own shell and buttons.
 > [!WARNING]
-> **Schematics only — the PCB files in this repo are stale.**
-> Every schematic (`*.kicad_sch`) here is current and complete. Every board file (`*.kicad_pcb`)
-> is out of date: it does not match the last fabricated board and will not work as drawn. The PCB
-> is being reworked and will be pushed here soon — do not fabricate from anything in `hardware/`
-> until then.
+> ** the PCB files in this repo are stale.**
+>Until manufacturing version is finalised the pcb files here are a WIP
 
 ---
 
@@ -25,10 +22,8 @@ the calculator's own shell and buttons.
 - **U5 — TP4056-42-ESOP8.** Li-ion charge management for battery.
 - **Q1 — DMP3099L** P-channel MOSFET, plus a battery protection pair on SOT-23. Power Path 
 - **LDO — TPS73733DCQR.** Regulates the rails.
-- **J2 — USB-C 16P connector**, USB 2.0 only, `5.1k` CC pull-downs on R3/R19.
+- **J2 — USB-C 16P connector**
 - **J4 — JST PH 2-pin.** Battery connector.
-- **J3 — Micro SD socket** (footprint `CONN_TF-01A_HRO`). Fitted. Doesn't work. See status.
-- **B1/B2** — two tactile push buttons. **D5/D6** — LEDs. **D4** — 1N5819. **D1–D3** — SOD-123.
 - Passives are all 0603.
 - **Camera Header for an [OV2640 Module](https://www.amazon.com.au/Purpose-Modules-Compression-Applications-Streaming/dp/B0H9SBRZQX)
   - will use an [fpc-connector based smaller ov2640](https://www.alibaba.com/product-detail/TZ-Mini-OV2640-Camera-Module-CMOS_1601220633036.html?spm=a2700.prosearch.normal_offer.d_title.5f5e67af3gyMJ3&priceId=1afb448003314792b85f3ed40adf9f01) in v2 and have it embedded in unit rather than external.
@@ -74,29 +69,6 @@ the calculator's own shell and buttons.
 | `fp-lib-table` / `sym-lib-table` | Footprint and symbol library pointers. |
 | `NeoFX.kicad_sym`, `sch_data.json`, `fp-info-cache`, `fabrication-toolkit-options.json` | Support and scratch. |
 | `untitled.kicad_sch`, `Cfx-port.kicad_sch_old` | Old copies, not part of the project. |
-
-Everything else in this folder is KiCad scratch — `~*.lck` locks, zero-byte `tmp*.rpt`,
-`#auto_saved_files#`, `.step`, and `model.stl.[sS][tT][eE][pP]` (a broken filename from a shell
-glob that got committed). Safe to ignore.
-
-## Status — v1
-
-- Board ordered **August 2026**, delivered, built, partly tested.
-- **Working:** keypad, calculator maths, boot, Wi-Fi.
-- **Broken:** the SD slot. Fitted and dead. Board decision 2026-10-01 — no SD in v1, it comes
-  back in v2.
-- This is a first PCB. Nothing here is physically validated beyond "it boots".
-- v2 is roughly a month out. No promises.
-
-## Known issues and cleanup before the next order
-
-- **The reports are stale.** DRC and ERC are dated 2026-07-31 / 2026-08-02, older than the last
-  board edit (2026-10-03). Re-run both before trusting them.
-- Last DRC: 0 violations, but **59 unconnected pads**.
-- Last ERC: 0 errors, 5 warnings — two library symbol mismatches and three power pins not driven
-  by any output power pin.
----
-
 ## Credit
 
 Keypad pad footprints come from **KicadConductivePads** by nataliethenerd — public domain
